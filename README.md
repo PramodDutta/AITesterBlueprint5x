@@ -23,6 +23,7 @@ Hands-on course material from **The Testing Academy** for testers moving into AI
   - [03.5 · Job Fit: Resume + JD Tailoring Prompt](#035--job-fit-resume--jd-tailoring-prompt)
   - [03.5.1 · Local-first Job Tracker (vibe-coded app)](#0351--local-first-job-tracker-vibe-coded-app)
   - [03.5.2 · LinkedIn Post Agent (LangChain CLI + skill)](#0352--linkedin-post-agent-langchain-cli--skill)
+  - [03.5.3 · Content Forge V2 (LinkedIn + Instagram + Medium)](#0353--content-forge-v2-linkedin--instagram--medium)
   - [04 · Jira Test Plan AI Agent (vibe-coded app)](#04--jira-test-plan-ai-agent-vibe-coded-app)
   - [05 · n8n Jira Test Plan Agent](#05--n8n-jira-test-plan-agent)
   - [05.1 · n8n Chat-to-Jira Bug Agent](#051--n8n-chat-to-jira-bug-agent)
@@ -45,7 +46,7 @@ flowchart LR
     C21 --> C3["Ch 03 · Prompt Frameworks for QA<br/>STAR, CLEAR, CRISP -> plan, cases, bug"]
     C3 --> C31["Ch 03.1 · Reusable Prompt Templates<br/>6 fill-in-the-blank QA prompts"]
     C31 --> C32["Ch 03.2 · Context Files<br/>project, feature, testing, constraints"]
-    C32 --> C35["Ch 03.5 · Job Fit<br/>resume prompt, job tracker, LinkedIn agent"]
+    C32 --> C35["Ch 03.5 · Job Fit<br/>resume prompt, job tracker, content agents"]
     C35 --> C4["Ch 04 · Jira Test Plan AI Agent<br/>React + Express app on Vercel"]
     C4 --> C5["Ch 05 · n8n Jira Agent<br/>same job, no-code workflow"]
     C5 --> C51["Ch 05.1 · Chat-to-Jira Bug Agent<br/>preview, confirm, create"]
@@ -77,6 +78,7 @@ flowchart LR
 | 03.5 | [Job Fit: Resume + JD Prompt](Chapter_03.5_JobFit/Prompt_Resume_JD.md) | A RICE-POT prompt that scores your resume, asks for missing facts once, maps it against a job description and rewrites it without inventing anything | Prompt (Markdown) | ✅ |
 | 03.5.1 | [Local-first Job Tracker](Chapter_03.5_JobFit/job-tracker/) | A Kanban job tracker vibe-coded from one prompt: 6 status columns, drag and drop, search, dark mode, JSON backup. [Live demo](https://job-tracker-umber-pi.vercel.app) | React + Vite + Tailwind + IndexedDB, on Vercel | ✅ |
 | 03.5.2 | [LinkedIn Post Agent](Chapter_03.5_JobFit/linkedin-post-agent/) | Give a topic; a LangChain agent drafts a LinkedIn post, image prompt, two alternative hooks, first comment and review notes. Also shipped as a [zip](Chapter_03.5_JobFit/linkedin-post-agent.zip) | Python CLI + Agent Skill, Groq / Ollama | ✅ |
+| 03.5.3 | [Content Forge V2](Chapter_03.5_JobFit/content-forge/) | The LinkedIn agent upgraded: one topic -> a LinkedIn post, a 1080x1920 Instagram poster PNG rendered locally, and a Medium article draft. Also shipped as a [zip](Chapter_03.5_JobFit/content-forge-v2.zip) | Python CLI + Agent Skill + Pillow, Groq / Ollama | ✅ |
 | 04 | [Jira Test Plan AI Agent](Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/) | A web app vibe-coded from a RICE-POT prompt: enter a Jira ID, get a test plan built on the template. [Live demo](https://ai5x-testplanaigent.vercel.app) | React + Express + Groq / Ollama, on Vercel | ✅ |
 | 05 | [n8n Jira Test Plan Agent](Chapter_05_AIAgents_n8n/01_JIRA_AI_AGENT/) | The same Jira -> test plan job as a 4-node n8n workflow: chat trigger, AI Agent, Groq model, Jira tool | n8n workflow export (JSON) | ✅ |
 | 05.1 | [n8n Chat-to-Jira Bug Agent](Chapter_05_AIAgents_n8n/02_CreateJIRA_AIAgent/) | Describe a bug in chat, review a preview in the bug template, reply "yes", and the agent creates the VWO Bug | n8n export (JSON) + build plan (Markdown) | ✅ |
@@ -158,7 +160,14 @@ AITesterBlueprint5x/
 │   │   ├── skills/linkedin-content/         # portable SKILL.md + style references
 │   │   ├── examples/sample-output.md        # illustrative draft
 │   │   └── tests/test_agent.py              # 6 offline tests, no API key needed
-│   └── linkedin-post-agent.zip              # the same agent, zipped to share
+│   ├── linkedin-post-agent.zip              # the same agent, zipped to share
+│   ├── content-forge/                       # V2: one topic -> LinkedIn + Instagram PNG + Medium drafts
+│   │   ├── agent.py                         # ForgeOutput schema, providers, checks, file export
+│   │   ├── poster.py                        # Pillow renderer: 1080x1920 Instagram poster
+│   │   ├── skills/content-forge/            # portable SKILL.md + style references
+│   │   ├── examples/instagram-example.png   # sample rendered poster
+│   │   └── tests/test_agent.py              # 7 offline tests incl. real PNG size
+│   └── content-forge-v2.zip                 # Content Forge, zipped to share
 ├── Chapter_04_AI_Agents_Basics/VIBE_CODING/
 │   ├── 01_Intelligent_Test_Planning_AIAgent/
 │   │   ├── 00_design/image.png              # wireframe: main page + settings
@@ -225,6 +234,11 @@ npm install && npm run dev    # http://localhost:5173
 cd Chapter_03.5_JobFit/linkedin-post-agent
 uv sync --python 3.12 && cp .env.example .env
 uv run agent.py "Should QA learn LangChain or LangGraph in 2027?"
+
+# Chapter 03.5: Content Forge V2, same setup, writes LinkedIn + Instagram PNG + Medium drafts
+cd Chapter_03.5_JobFit/content-forge
+uv sync --python 3.12 && cp .env.example .env
+uv run agent.py "AI-powered Playwright failure analysis" --tone bold
 
 # Chapter 04: needs Node 22+; reads Jira + GROQ_API_KEY from the root .env
 cd Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/02_Implementation
@@ -840,6 +854,61 @@ return create_agent(
 ```
 
 **What to check:** run the offline tests with no API key: `uv run python -m unittest discover -s tests -v` (6 tests). Then read every line under "Review notes" in `post.md` before posting anything.
+
+---
+
+### 03.5.3 · Content Forge V2 (LinkedIn + Instagram + Medium)
+
+![Content Forge sample Instagram poster](Chapter_03.5_JobFit/content-forge/examples/instagram-example.png)
+
+**Concept:** [content-forge](Chapter_03.5_JobFit/content-forge/) is version 2 of the LinkedIn agent. One topic goes through a single LangChain agent call that returns one shared strategy and three drafts: a LinkedIn post with image prompt and hooks, an Instagram caption plus a real 1080x1920 poster PNG drawn locally by [poster.py](Chapter_03.5_JobFit/content-forge/poster.py) with Pillow, and a 650-1000 word Medium article with SEO metadata and a cover prompt. The [zip](Chapter_03.5_JobFit/content-forge-v2.zip) is the same folder, ready to share.
+
+**Why:** Writing the same idea three times for three platforms is where most people stop posting, and a separate chat per platform drifts into three different arguments.
+
+**Q&A: why use this?**
+- **Q: When do I reach for it?** A: When one idea is worth more than a LinkedIn post. Same flags as 03.5.2 (`--context`, `--context-file`, `--pattern`, `--tone`, `--provider`), plus `--output-dir`.
+- **Q: What does it replace?** A: The V1 LinkedIn-only agent and a design tool for the Instagram image. The poster is rendered from the model's text (headline, subtitle, three insight cards, takeaway), so there's no image API key and no garbled AI-generated lettering.
+- **Q: What's the gotcha?** A: It's one large structured answer, so a small local model (the 8B Ollama default) may struggle to fill every field; a larger model is more reliable. LinkedIn and Medium only get image *prompts*, nothing is published automatically, and every draft still needs a fact check.
+
+```mermaid
+flowchart LR
+    T["Topic + context"] --> A["create_agent<br/>system prompt = SKILL.md"]
+    A --> O["ForgeOutput<br/>strategy + 3 drafts"]
+    O --> C["editorial_checks()<br/>word counts, hashtags,<br/>exact poster text"]
+    C --> LI["linkedin/<br/>post, hooks, image prompt"]
+    C --> IG["instagram/<br/>caption + poster PNG"]
+    C --> MD["medium/<br/>article.md + metadata"]
+    IG -.-> P["poster.py<br/>Pillow 1080x1920"]
+
+    classDef out fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    class LI,IG,MD out
+```
+
+**Code sample:** the schema that keeps all three platforms in one typed answer, and part of the check that each platform stays in its word range ([agent.py](Chapter_03.5_JobFit/content-forge/agent.py)).
+
+```python
+class ForgeOutput(BaseModel):
+    strategy: ContentStrategy
+    linkedin: LinkedInOutput
+    instagram: InstagramOutput
+    medium: MediumOutput
+    needs_review: list[str]
+
+
+def editorial_checks(result: ForgeOutput) -> list[str]:
+    """Formatting checks only; not external fact verification."""
+    issues = list(result.needs_review)
+    li, ig, md = result.linkedin, result.instagram, result.medium
+    for name, body, low, high in [("LinkedIn", li.linkedin_post, 150, 300),
+                                  ("Instagram", ig.caption, 60, 150),
+                                  ("Medium", md.article_markdown, 650, 1000)]:
+        count = len([w for w in body.split() if not w.startswith("#")])
+        if not low <= count <= high:
+            issues.append(f"{name}: {count} words; target {low}–{high}.")
+    return list(dict.fromkeys(issues))
+```
+
+**What to check:** `uv run python -m unittest discover -s tests -v` runs 7 offline tests, including one that opens the rendered PNG and checks it is exactly 1080x1920. After a live run, open `instagram/poster-1080x1920.png` and make sure no text runs past the margins.
 
 ---
 
