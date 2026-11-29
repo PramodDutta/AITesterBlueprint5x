@@ -20,6 +20,9 @@ Hands-on course material from **The Testing Academy** for testers moving into AI
   - [03 · Prompt Frameworks for QA: STAR, CLEAR, CRISP](#03--prompt-frameworks-for-qa-star-clear-crisp)
   - [03.1 · Reusable QA Prompt Templates](#031--reusable-qa-prompt-templates)
   - [03.2 · Context Files](#032--context-files)
+  - [03.5 · Job Fit: Resume + JD Tailoring Prompt](#035--job-fit-resume--jd-tailoring-prompt)
+  - [03.5.1 · Local-first Job Tracker (vibe-coded app)](#0351--local-first-job-tracker-vibe-coded-app)
+  - [03.5.2 · LinkedIn Post Agent (LangChain CLI + skill)](#0352--linkedin-post-agent-langchain-cli--skill)
   - [04 · Jira Test Plan AI Agent (vibe-coded app)](#04--jira-test-plan-ai-agent-vibe-coded-app)
   - [05 · n8n Jira Test Plan Agent](#05--n8n-jira-test-plan-agent)
   - [05.1 · n8n Chat-to-Jira Bug Agent](#051--n8n-chat-to-jira-bug-agent)
@@ -42,7 +45,8 @@ flowchart LR
     C21 --> C3["Ch 03 · Prompt Frameworks for QA<br/>STAR, CLEAR, CRISP -> plan, cases, bug"]
     C3 --> C31["Ch 03.1 · Reusable Prompt Templates<br/>6 fill-in-the-blank QA prompts"]
     C31 --> C32["Ch 03.2 · Context Files<br/>project, feature, testing, constraints"]
-    C32 --> C4["Ch 04 · Jira Test Plan AI Agent<br/>React + Express app on Vercel"]
+    C32 --> C35["Ch 03.5 · Job Fit<br/>resume prompt, job tracker, LinkedIn agent"]
+    C35 --> C4["Ch 04 · Jira Test Plan AI Agent<br/>React + Express app on Vercel"]
     C4 --> C5["Ch 05 · n8n Jira Agent<br/>same job, no-code workflow"]
     C5 --> C51["Ch 05.1 · Chat-to-Jira Bug Agent<br/>preview, confirm, create"]
     C51 --> C52["Ch 05.2 · Bug Triage Agent<br/>fetch, rate, confirm, update"]
@@ -53,7 +57,7 @@ flowchart LR
 
     classDef done fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
     classDef wip fill:#fff3e0,stroke:#ef6c00,color:#e65100
-    class C0,C1,C2,C21,C3,C31,C32,C4,C5,C51,C52,C53,C54 done
+    class C0,C1,C2,C21,C3,C31,C32,C35,C4,C5,C51,C52,C53,C54 done
     class C55,C6 wip
 ```
 
@@ -70,6 +74,9 @@ flowchart LR
 | 03 | [Prompt Frameworks for QA](Chapter_03_Prompt_Engineering_QA/) | Three prompt frameworks for the VWO login page: STAR -> test plan, CLEAR -> 10 test cases, CRISP -> one bug report | Prompts (Markdown) + Word outputs | ✅ |
 | 03.1 | [Reusable QA Prompt Templates](Chapter_03_Prompt_Engineering_QA/01_reuse-templates/) | Six fill-in-the-blank prompts: basic, PRD-based, API, negative, security and regression test cases | Prompt templates (Markdown) | ✅ |
 | 03.2 | [Context Files](Chapter_03_Prompt_Engineering_QA/00_context-vwo/) | Four context files (project, feature, testing, constraints) you fill once and paste above any prompt | Context templates (Markdown) | ✅ |
+| 03.5 | [Job Fit: Resume + JD Prompt](Chapter_03.5_JobFit/Prompt_Resume_JD.md) | A RICE-POT prompt that scores your resume, asks for missing facts once, maps it against a job description and rewrites it without inventing anything | Prompt (Markdown) | ✅ |
+| 03.5.1 | [Local-first Job Tracker](Chapter_03.5_JobFit/job-tracker/) | A Kanban job tracker vibe-coded from one prompt: 6 status columns, drag and drop, search, dark mode, JSON backup. [Live demo](https://job-tracker-umber-pi.vercel.app) | React + Vite + Tailwind + IndexedDB, on Vercel | ✅ |
+| 03.5.2 | [LinkedIn Post Agent](Chapter_03.5_JobFit/linkedin-post-agent/) | Give a topic; a LangChain agent drafts a LinkedIn post, image prompt, two alternative hooks, first comment and review notes. Also shipped as a [zip](Chapter_03.5_JobFit/linkedin-post-agent.zip) | Python CLI + Agent Skill, Groq / Ollama | ✅ |
 | 04 | [Jira Test Plan AI Agent](Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/) | A web app vibe-coded from a RICE-POT prompt: enter a Jira ID, get a test plan built on the template. [Live demo](https://ai5x-testplanaigent.vercel.app) | React + Express + Groq / Ollama, on Vercel | ✅ |
 | 05 | [n8n Jira Test Plan Agent](Chapter_05_AIAgents_n8n/01_JIRA_AI_AGENT/) | The same Jira -> test plan job as a 4-node n8n workflow: chat trigger, AI Agent, Groq model, Jira tool | n8n workflow export (JSON) | ✅ |
 | 05.1 | [n8n Chat-to-Jira Bug Agent](Chapter_05_AIAgents_n8n/02_CreateJIRA_AIAgent/) | Describe a bug in chat, review a preview in the bug template, reply "yes", and the agent creates the VWO Bug | n8n export (JSON) + build plan (Markdown) | ✅ |
@@ -140,6 +147,18 @@ AITesterBlueprint5x/
 │       ├── VWO_Login_Test_Plan.md / .docx   # STAR output (Markdown source + Word)
 │       ├── VWO_Login_Test_Cases.docx        # CLEAR output: 10 cases, all "Not Run"
 │       └── VWO_Login_Bug_Report.docx        # CRISP output: hypothetical training bug
+├── Chapter_03.5_JobFit/
+│   ├── Prompt_Resume_JD.md                  # RICE-POT: review resume -> collect facts -> JD gap table -> tailored resume
+│   ├── Prompt_JobTracker.md                 # the prompt the job tracker was built from
+│   ├── job-tracker/                         # React + Vite + Tailwind kanban, data in IndexedDB
+│   │   ├── src/App.jsx                      # board, columns, cards, add/edit form, export/import
+│   │   └── src/db.js                        # idb wrapper: getJobs, saveJob, deleteJob, replaceAll
+│   ├── linkedin-post-agent/                 # Python CLI: topic -> post, image prompt, hooks, review notes
+│   │   ├── agent.py                         # LangChain create_agent + Pydantic output schema
+│   │   ├── skills/linkedin-content/         # portable SKILL.md + style references
+│   │   ├── examples/sample-output.md        # illustrative draft
+│   │   └── tests/test_agent.py              # 6 offline tests, no API key needed
+│   └── linkedin-post-agent.zip              # the same agent, zipped to share
 ├── Chapter_04_AI_Agents_Basics/VIBE_CODING/
 │   ├── 01_Intelligent_Test_Planning_AIAgent/
 │   │   ├── 00_design/image.png              # wireframe: main page + settings
@@ -197,6 +216,15 @@ EOF
 # Chapter 02: needs Java 17+, Maven and Chrome (Selenium Manager downloads the driver)
 cd Chapter_02_Prompt_Engineering/RICE_POT/SeleniumFramework
 mvn clean test
+
+# Chapter 03.5: job tracker (Node 22+), no keys, data stays in your browser
+cd Chapter_03.5_JobFit/job-tracker
+npm install && npm run dev    # http://localhost:5173
+
+# Chapter 03.5: LinkedIn post agent (uv + Python 3.12), set GROQ_API_KEY in .env or use --provider ollama
+cd Chapter_03.5_JobFit/linkedin-post-agent
+uv sync --python 3.12 && cp .env.example .env
+uv run agent.py "Should QA learn LangChain or LangGraph in 2027?"
 
 # Chapter 04: needs Node 22+; reads Jira + GROQ_API_KEY from the root .env
 cd Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AIAgent/02_Implementation
@@ -668,6 +696,150 @@ TASK: Generate 8 test cases for VWO Login using Template 1's format.
 ```
 
 **What to check:** the empty-field message is not in the context, so those rows must say "Not specified in requirements" or "[NEEDS CLARIFICATION]", and every "[ASSUMPTION]" in the output is a question for the Product Owner.
+
+---
+
+### 03.5 · Job Fit: Resume + JD Tailoring Prompt
+
+**Concept:** [Prompt_Resume_JD.md](Chapter_03.5_JobFit/Prompt_Resume_JD.md) is a four-phase RICE-POT prompt: score the current resume on six 1-10 scales, ask for every missing fact in one fill-in-the-blanks message, build a gap table against the job description, then rewrite the resume with each change marked `==like this==`.
+
+**Why:** A chatbot asked to "tailor my resume" quietly invents metrics and tools the job description wants, and a recruiter catches it in the first interview.
+
+**Q&A: why use this?**
+- **Q: When do I reach for it?** A: Every time you apply for a role you really want. Attach the resume file and paste the JD; the prompt makes the model open the real file instead of guessing its contents.
+- **Q: What does it replace?** A: Rewriting your resume by hand for each JD, and the one-question-at-a-time chat that eats an hour. Phase 2 asks for all missing numbers at once, and you can answer "skip".
+- **Q: What's the gotcha?** A: JD requirements you don't meet (❌ in the gap table) are never added to the resume. They come back as "Add only if true" lines that you approve yes or no, so the output is only as strong as the facts you give it.
+
+```mermaid
+flowchart LR
+    R["Resume file"] --> P1["Phase 1<br/>score 6 areas"]
+    P1 --> P2["Phase 2<br/>one message:<br/>all missing facts"]
+    JD["Job description"] --> P3["Phase 3<br/>gap table<br/>✅ / 🟡 / ❌"]
+    P2 --> P3
+    P3 -->|❌ items| Y["Add only if true?<br/>you answer yes / no"]
+    P3 --> P4["Phase 4<br/>tailored resume<br/>==highlighted== changes"]
+    Y --> P4
+
+    classDef guard fill:#fff3e0,stroke:#ef6c00,color:#e65100
+    class Y guard
+```
+
+**Code sample:** the guard rails from Phase 3 that stop invented experience.
+
+```markdown
+[Generate] Extract from the JD:
+- Role type (IC, working manager, people manager)
+- Must-have qualifications vs nice-to-have
+- Most frequent keywords and phrases (exact JD wording)
+[Output] A gap table: | JD requirement | Match (✅ strong / 🟡 implied / ❌ missing) | Action |
+[Critical] For ❌ items, do NOT add them to the resume. List them separately as "Add only if true" lines with a ready-to-use sentence, and ask me yes/no for each in ONE message.
+```
+
+**What to check:** every number in the tailored resume should be one you typed in Phase 2. If a metric appears that you never gave, the model broke the `[Critical]` rule; send the output back and point at the line.
+
+---
+
+### 03.5.1 · Local-first Job Tracker (vibe-coded app)
+
+**Concept:** A Kanban board for job applications built from one prompt ([Prompt_JobTracker.md](Chapter_03.5_JobFit/Prompt_JobTracker.md)). Each card holds the company, role, LinkedIn URL, resume used, date applied, salary and notes, and you drag it through Wishlist, Applied, Follow-up, Interview, Offer and Rejected. Everything is saved in the browser's IndexedDB; there is no backend. Live at **https://job-tracker-umber-pi.vercel.app**.
+
+**Why:** A spreadsheet can't tell you which resume version got you the interview or how many days ago you applied, and a hosted tracker means handing your job search to someone else's server.
+
+**Q&A: why use this?**
+- **Q: When do I reach for it?** A: As soon as you are applying to more than a handful of roles. The resume field remembers every name you've used, so after a month you can search and see which version moves cards into Interview.
+- **Q: What does it replace?** A: The job-search spreadsheet and paid trackers. Add, edit, delete, search, sort by date, dark mode and JSON export / import all work offline.
+- **Q: What's the gotcha?** A: Data lives in one browser on one device. The live demo, localhost and a second laptop each have their own empty board, and clearing site data wipes it. Use Export regularly and Import to move or restore.
+
+```mermaid
+flowchart LR
+    F["Add / Edit form<br/>company + role required"] --> S["React state"]
+    D["Drag card<br/>@dnd-kit/core"] --> S
+    S -->|saveJob / deleteJob| DB[("IndexedDB<br/>job-tracker.jobs")]
+    DB -->|getJobs on load| S
+    S --> B["6 columns<br/>count, search, sort"]
+    S -->|Export| J["job-tracker-DATE.json"]
+    J -->|Import| DB
+
+    classDef store fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    class DB store
+```
+
+**Code sample:** the whole storage layer ([db.js](Chapter_03.5_JobFit/job-tracker/src/db.js)). Each save writes straight to IndexedDB, so a reload never loses a card.
+
+```js
+import { openDB } from 'idb'
+
+const dbPromise = openDB('job-tracker', 1, {
+  upgrade(db) {
+    db.createObjectStore('jobs', { keyPath: 'id' })
+  },
+})
+
+export const getJobs = async () => (await dbPromise).getAll('jobs')
+export const saveJob = async (job) => (await dbPromise).put('jobs', job)
+export const deleteJob = async (id) => (await dbPromise).delete('jobs', id)
+
+export async function replaceAll(jobs) {
+  const tx = (await dbPromise).transaction('jobs', 'readwrite')
+  await tx.store.clear()
+  await Promise.all(jobs.map((j) => tx.store.put(j)))
+  await tx.done
+}
+```
+
+**What to check:** add a job, drag it to Interview, reload the page, and the card is still in Interview. Then press Save on an empty form and confirm "Company is required" and "Role is required" appear. A test that drags with Playwright's `dragTo()` won't move the card, because dnd-kit needs several small mouse moves; use `page.mouse.move(x, y, { steps: 20 })` instead.
+
+---
+
+### 03.5.2 · LinkedIn Post Agent (LangChain CLI + skill)
+
+**Concept:** [linkedin-post-agent](Chapter_03.5_JobFit/linkedin-post-agent/) is a Python CLI built on LangChain's `create_agent`. Give it a topic (plus optional real context) and it returns a LinkedIn post, content strategy, image prompt, two alternative hooks, a first comment and review notes, saved under `outputs/`. Its writing rules live in a portable [SKILL.md](Chapter_03.5_JobFit/linkedin-post-agent/skills/linkedin-content/SKILL.md) that other coding agents can load too. The [zip](Chapter_03.5_JobFit/linkedin-post-agent.zip) is the same folder, ready to share.
+
+**Why:** Being visible on LinkedIn helps a job search, but a blank chat prompt gives generic posts with made-up stats and hashtags that don't match the text.
+
+**Q&A: why use this?**
+- **Q: When do I reach for it?** A: When you have a real lesson from work to share. Pass the facts with `--context` or `--context-file`, and choose `--pattern contrarian|building|reality-check` and `--tone bold|balanced|educational`.
+- **Q: What does it replace?** A: Copy-pasting a "write me a LinkedIn post" prompt. A Pydantic schema forces every field to come back, and `editorial_checks()` flags posts outside 150-300 words, hashtag mismatches, duplicate hooks and an image prompt missing its headline.
+- **Q: What's the gotcha?** A: The checks cover format, not facts: the agent does no web research, so anything current must come from you. Groq sends your topic and context to the cloud; use `--provider ollama` to keep it local (the Ollama path was not live-tested).
+
+```mermaid
+sequenceDiagram
+    participant U as You (CLI)
+    participant A as create_agent
+    participant T as read_style_reference tool
+    participant L as Groq / Ollama
+    U->>A: topic + --context + pattern + tone
+    A->>L: system prompt = SKILL.md
+    L->>T: read style examples
+    T-->>L: references/style-examples.md
+    L-->>A: PostOutput (Pydantic, via ToolStrategy)
+    A->>A: editorial_checks(): words, hashtags, hooks, headline
+    A-->>U: outputs/RUN/post.md, post.json, linkedin-post.txt, image-prompt.txt
+```
+
+**Code sample:** how the agent is wired ([agent.py](Chapter_03.5_JobFit/linkedin-post-agent/agent.py)). The skill file is the system prompt, and `ToolStrategy(PostOutput)` makes the model return the typed schema.
+
+```python
+@tool
+def read_style_reference() -> str:
+    """Read the author's local storytelling and visual style examples."""
+    return read_reference()
+
+if provider == "groq":
+    from langchain_groq import ChatGroq
+    if not os.getenv("GROQ_API_KEY", "").strip():
+        raise ValueError("Set GROQ_API_KEY in .env or use --provider ollama.")
+    model = ChatGroq(model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"), temperature=0.5)
+
+return create_agent(
+    model=model,
+    tools=[read_style_reference],
+    system_prompt=SKILL.read_text(encoding="utf-8"),
+    response_format=ToolStrategy(PostOutput),
+)
+```
+
+**What to check:** run the offline tests with no API key: `uv run python -m unittest discover -s tests -v` (6 tests). Then read every line under "Review notes" in `post.md` before posting anything.
 
 ---
 

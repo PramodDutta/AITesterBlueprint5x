@@ -1,0 +1,15 @@
+[project]
+name = "linkedin-post-agent"
+version = "1.0.0"
+description = "Local CLI for practitioner-led LinkedIn content and image prompts"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "langchain>=1.1,<2",
+    "langchain-groq>=1,<2",
+    "langchain-ollama>=1,<2",
+    "pydantic>=2.8,<3",
+    "python-dotenv>=1,<2",
+]
+
+[tool.uv]
+package = false
