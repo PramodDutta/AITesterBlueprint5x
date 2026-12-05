@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/
+.env
+settings.local.env
+settings.local.env.tmp
+npm-debug.log*
