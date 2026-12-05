@@ -1,6 +1,6 @@
 # 🤖 AI Tester Blueprint 5x
 
-![AI Tester Blueprint 5x: prompts, then skills, then AI agents for QA](images/ai-tester-blueprint-5x-hero.png)
+[![AI Tester Blueprint 5x course roadmap, from prompts and skills to AI agents for QA](images/ai-tester-blueprint-5x-hero.png)](#-roadmap)
 
 Hands-on course material from **The Testing Academy** for testers moving into AI: build Agent Skills that do real QA work, then learn how the LLMs behind them actually behave, so you can test them.
 
@@ -65,6 +65,10 @@ flowchart LR
 ---
 
 ## 📚 Chapters at a glance
+
+| [05 · n8n agents for QA](#05--n8n-jira-test-plan-agent) | [05.5 · Root cause analysis](#055--n8n-rca-agent-work-in-progress) | [06 · Flaky test finder](#06--n8n-flaky-test-case-finder) |
+|:---:|:---:|:---:|
+| [![Three agents create test plans, report bugs and triage Jira issues](Chapter_05_AIAgents_n8n/images/ch05-n8n-qa-agents.png)](#05--n8n-jira-test-plan-agent) | [![A Jira issue, recent commits and an error event feed a root cause analysis](Chapter_05_AIAgents_n8n/images/ch05-rca-agent.png)](#055--n8n-rca-agent-work-in-progress) | [![Two build reports are compared to find tests whose results changed](Chapter_06_FlakyTCFinder/images/ch06-flaky-test-finder.png)](#06--n8n-flaky-test-case-finder) |
 
 | # | Chapter | What you build or learn | Format | Status |
 |:-:|:--------|:------------------------|:-------|:------:|
