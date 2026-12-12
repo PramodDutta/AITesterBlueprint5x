@@ -32,6 +32,7 @@ Hands-on course material from **The Testing Academy** for testers moving into AI
   - [05.4 · n8n Auto Triage on New Jira Issues](#054--n8n-auto-triage-on-new-jira-issues)
   - [05.5 · n8n RCA Agent (work in progress)](#055--n8n-rca-agent-work-in-progress)
   - [06 · n8n Flaky Test Case Finder](#06--n8n-flaky-test-case-finder)
+  - [07 · Python programming](#07--python-programming)
 - [Learnings](#-learnings)
 
 ---
@@ -55,6 +56,7 @@ flowchart LR
     C53 --> C54["Ch 05.4 · Auto Triage<br/>runs on every new Jira issue"]
     C54 --> C55["Ch 05.5 · RCA Agent<br/>commits + errors -> root cause"]
     C55 --> C6["Ch 06 · Flaky Test Finder<br/>two build runs -> flaky list"]
+    C6 --> C7["Ch 07 · Python programming<br/>loops, functions and scope"]
 
     classDef done fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
     classDef wip fill:#fff3e0,stroke:#ef6c00,color:#e65100
@@ -91,6 +93,7 @@ flowchart LR
 | 05.4 | [n8n Auto Triage on New Jira Issues](Chapter_05_AIAgents_n8n/04_BugTriage_Schedule/) | The same pipeline started by a Jira webhook, so every newly created issue gets an AI triage comment with no one asking | n8n workflow export (JSON) | ✅ |
 | 05.5 | [n8n RCA Agent](Chapter_05_AIAgents_n8n/06_RCA_AIAgent/) | A Jira issue labelled `perform_rca` starts an agent with GitHub-commits and Sentry-event tools, which writes the root cause back to the ticket | n8n workflow export (JSON), skeleton | 🚧 |
 | 06 | [n8n Flaky Test Case Finder](Chapter_06_FlakyTCFinder/) | Upload two build-run reports in an n8n form; the AI lists the tests that passed in one run and failed in the other, and sends the list to Slack | n8n workflow export (JSON) | 🚧 |
+| 07 | [Python programming](#07--python-programming) | Trace loops, call functions with different arguments, and follow a variable through nested scopes | Python exercises and illustrated guides | ✅ |
 
 ✅ ready to import and run · 🚧 work in progress: some nodes still need settings (each section lists which)
 
@@ -202,8 +205,9 @@ AITesterBlueprint5x/
 ├── Chapter_06_FlakyTCFinder/
 │   ├── images/ch06-flaky-test-finder.png    # chapter banner
 │   └── 08_FlakyTestCaseAIAgent.json         # form: 2 build files -> AI compare -> Slack / Teams / email
+├── chapter_07_PythonProgramming/           # Python exercises grouped by topic
 ├── images/ai-tester-blueprint-5x-hero.png   # README hero banner
-├── learnings/                               # one-page approach notes per solved problem
+├── learnings/                               # worked examples and illustrated Python guides
 ├── output/                                  # generated test plans (HTML + PDF)
 └── .env                                     # Jira credentials, git-ignored
 ```
@@ -1391,9 +1395,21 @@ return [{
 
 ---
 
+### 07 · Python programming
+
+Start with the [loop exercises](chapter_07_PythonProgramming/ex_08_Loops/), then practice [function arguments and return values](chapter_07_PythonProgramming/ex_09_Functions/) and [variable scope in nested functions](chapter_07_PythonProgramming/ex_10_Funtions_Scopes/).
+
+Use the two guides below to predict what each loop will print and check your answer.
+
+| [`pass` vs `continue`](learnings/2026-12-12-python-pass-vs-continue.md) | [Using `break`](learnings/2026-12-12-python-break.md) |
+|:---:|:---:|
+| [![When the loop reaches 2, pass lets it print all three numbers and continue skips 2.](learnings/images/python-pass-vs-continue.webp)](learnings/2026-12-12-python-pass-vs-continue.md) | [![Login passes, checkout fails, and break ends the loop before logout.](learnings/images/python-break.webp)](learnings/2026-12-12-python-break.md) |
+
+---
+
 ## 🧠 Learnings
 
-[learnings/](learnings/) holds one-page notes on how a non-trivial problem was solved: the approach, the judgment calls, and one reusable rule.
+[learnings/](learnings/) collects worked examples from the course, including QA troubleshooting notes and Python guides with runnable examples.
 
 | Date | Note |
 |:-----|:-----|
@@ -1401,3 +1417,5 @@ return [{
 | 2026-11-01 | [Salesforce login Selenium framework from a RICE-POT prompt](learnings/2026-11-01-salesforce-login-selenium-from-rice-pot.md) |
 | 2026-11-15 | [Jira 401 from a malformed API token in .env](learnings/2026-11-15-jira-401-malformed-token.md) |
 | 2026-11-15 | [Moving a settings-page app to a public serverless host](learnings/2026-11-15-serverless-per-request-credentials.md) |
+| 2026-12-12 | [Python `pass` vs `continue`](learnings/2026-12-12-python-pass-vs-continue.md) |
+| 2026-12-12 | [Using `break` in Python](learnings/2026-12-12-python-break.md) |
