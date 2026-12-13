@@ -56,7 +56,7 @@ flowchart LR
     C53 --> C54["Ch 05.4 · Auto Triage<br/>runs on every new Jira issue"]
     C54 --> C55["Ch 05.5 · RCA Agent<br/>commits + errors -> root cause"]
     C55 --> C6["Ch 06 · Flaky Test Finder<br/>two build runs -> flaky list"]
-    C6 --> C7["Ch 07 · Python programming<br/>loops, functions and scope"]
+    C6 --> C7["Ch 07 · Python programming<br/>loops, functions, scope and lists"]
 
     classDef done fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
     classDef wip fill:#fff3e0,stroke:#ef6c00,color:#e65100
@@ -93,7 +93,7 @@ flowchart LR
 | 05.4 | [n8n Auto Triage on New Jira Issues](Chapter_05_AIAgents_n8n/04_BugTriage_Schedule/) | The same pipeline started by a Jira webhook, so every newly created issue gets an AI triage comment with no one asking | n8n workflow export (JSON) | ✅ |
 | 05.5 | [n8n RCA Agent](Chapter_05_AIAgents_n8n/06_RCA_AIAgent/) | A Jira issue labelled `perform_rca` starts an agent with GitHub-commits and Sentry-event tools, which writes the root cause back to the ticket | n8n workflow export (JSON), skeleton | 🚧 |
 | 06 | [n8n Flaky Test Case Finder](Chapter_06_FlakyTCFinder/) | Upload two build-run reports in an n8n form; the AI lists the tests that passed in one run and failed in the other, and sends the list to Slack | n8n workflow export (JSON) | 🚧 |
-| 07 | [Python programming](#07--python-programming) | Trace loops, call functions with different arguments, and follow a variable through nested scopes | Python exercises and illustrated guides | ✅ |
+| 07 | [Python programming](#07--python-programming) | Trace loops, call functions, follow variables through nested scopes, and work with lists | Python exercises, illustrated guides, and a [list cheat sheet](learnings/2026-12-13-python-list-cheat-sheet.md) | ✅ |
 
 ✅ ready to import and run · 🚧 work in progress: some nodes still need settings (each section lists which)
 
@@ -1405,6 +1405,8 @@ Use the two guides below to predict what each loop will print and check your ans
 |:---:|:---:|
 | [![When the loop reaches 2, pass lets it print all three numbers and continue skips 2.](learnings/images/python-pass-vs-continue.webp)](learnings/2026-12-12-python-pass-vs-continue.md) | [![Login passes, checkout fails, and break ends the loop before logout.](learnings/images/python-break.webp)](learnings/2026-12-12-python-break.md) |
 
+The [Python list cheat sheet](learnings/2026-12-13-python-list-cheat-sheet.md) shows what each of the 11 list methods returns and how it affects the original list. Try the failed-test example to build a retry list while keeping a record of repeated failures.
+
 ---
 
 ## 🧠 Learnings
@@ -1419,3 +1421,4 @@ Use the two guides below to predict what each loop will print and check your ans
 | 2026-11-15 | [Moving a settings-page app to a public serverless host](learnings/2026-11-15-serverless-per-request-credentials.md) |
 | 2026-12-12 | [Python `pass` vs `continue`](learnings/2026-12-12-python-pass-vs-continue.md) |
 | 2026-12-12 | [Using `break` in Python](learnings/2026-12-12-python-break.md) |
+| 2026-12-13 | [Python list cheat sheet](learnings/2026-12-13-python-list-cheat-sheet.md) |
