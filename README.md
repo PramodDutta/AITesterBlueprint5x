@@ -33,6 +33,7 @@ Hands-on course material from **The Testing Academy** for testers moving into AI
   - [05.5 · n8n RCA Agent (work in progress)](#055--n8n-rca-agent-work-in-progress)
   - [06 · n8n Flaky Test Case Finder](#06--n8n-flaky-test-case-finder)
   - [07 · Python programming](#07--python-programming)
+    - [Exercises 79–107 · Decorators, lambdas and collections](#decorators-lambdas-and-collections)
 - [Learnings](#-learnings)
 
 ---
@@ -56,7 +57,7 @@ flowchart LR
     C53 --> C54["Ch 05.4 · Auto Triage<br/>runs on every new Jira issue"]
     C54 --> C55["Ch 05.5 · RCA Agent<br/>commits + errors -> root cause"]
     C55 --> C6["Ch 06 · Flaky Test Finder<br/>two build runs -> flaky list"]
-    C6 --> C7["Ch 07 · Python programming<br/>loops, functions, scope and lists"]
+    C6 --> C7["Ch 07 · Python programming<br/>loops, functions, decorators, lambdas and collections"]
 
     classDef done fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
     classDef wip fill:#fff3e0,stroke:#ef6c00,color:#e65100
@@ -93,7 +94,7 @@ flowchart LR
 | 05.4 | [n8n Auto Triage on New Jira Issues](Chapter_05_AIAgents_n8n/04_BugTriage_Schedule/) | The same pipeline started by a Jira webhook, so every newly created issue gets an AI triage comment with no one asking | n8n workflow export (JSON) | ✅ |
 | 05.5 | [n8n RCA Agent](Chapter_05_AIAgents_n8n/06_RCA_AIAgent/) | A Jira issue labelled `perform_rca` starts an agent with GitHub-commits and Sentry-event tools, which writes the root cause back to the ticket | n8n workflow export (JSON), skeleton | 🚧 |
 | 06 | [n8n Flaky Test Case Finder](Chapter_06_FlakyTCFinder/) | Upload two build-run reports in an n8n form; the AI lists the tests that passed in one run and failed in the other, and sends the list to Slack | n8n workflow export (JSON) | 🚧 |
-| 07 | [Python programming](#07--python-programming) | Trace loops, call functions, follow variables through nested scopes, and work with lists | Python exercises, illustrated guides, and a [list cheat sheet](learnings/2026-12-13-python-list-cheat-sheet.md) | ✅ |
+| 07 | [Python programming](#07--python-programming) | Trace loops and variable scope, wrap a UI test with a decorator, try lambdas, and work with lists, tuples, sets and dictionaries | Python exercises, [illustrated examples](#decorators-lambdas-and-collections) and a [list cheat sheet](learnings/2026-12-13-python-list-cheat-sheet.md) | ✅ |
 
 ✅ ready to import and run · 🚧 work in progress: some nodes still need settings (each section lists which)
 
@@ -205,7 +206,14 @@ AITesterBlueprint5x/
 ├── Chapter_06_FlakyTCFinder/
 │   ├── images/ch06-flaky-test-finder.png    # chapter banner
 │   └── 08_FlakyTestCaseAIAgent.json         # form: 2 build files -> AI compare -> Slack / Teams / email
-├── chapter_07_PythonProgramming/           # Python exercises grouped by topic
+├── chapter_07_PythonProgramming/            # Python exercises grouped by topic
+│   ├── …                                    # 1–78 · basics through loops, functions and scope
+│   ├── ex_11_Decorator_Python/              # 79–84  · UI test wrappers, timing and logging
+│   ├── ex_12_Lambda_Exp/                    # 85–88  · lambda expressions
+│   ├── ex_13_LIST/                          # 89–92  · list methods and copies
+│   ├── ex_14_Tulple/                        # 93–96  · tuples and list conversion
+│   ├── ex_15_SET/                           # 97–102 · set operations and frozenset
+│   └── ex_16_DICT/                          # 103–107 · nested dictionaries and character counts
 ├── images/ai-tester-blueprint-5x-hero.png   # README hero banner
 ├── learnings/                               # worked examples and illustrated Python guides
 ├── output/                                  # generated test plans (HTML + PDF)
@@ -264,7 +272,12 @@ npm install && npm start      # http://localhost:3000
 
 # Chapter 06: same import, then attach OpenAI + Slack credentials and open the form URL
 #   Chapter_06_FlakyTCFinder/08_FlakyTestCaseAIAgent.json
+
+# From the repo root, run Chapter 7's letter counter on "automation"
+python3 chapter_07_PythonProgramming/ex_16_DICT/107_IQ.py
 ```
+
+**For maintainers** · Send `/gogo` in this project's chat or use `$gogo` in Codex CLI. The [publishing workflow](.agents/skills/gogo/SKILL.md) illustrates new lessons, updates the README, checks the changes, then commits and pushes them to `origin/main`. Use `/gogo preview only` to review the changes locally before publishing.
 
 ---
 
@@ -1404,6 +1417,25 @@ Use the two guides below to predict what each loop will print and check your ans
 | [`pass` vs `continue`](learnings/2026-12-12-python-pass-vs-continue.md) | [Using `break`](learnings/2026-12-12-python-break.md) |
 |:---:|:---:|
 | [![When the loop reaches 2, pass lets it print all three numbers and continue skips 2.](learnings/images/python-pass-vs-continue.webp)](learnings/2026-12-12-python-pass-vs-continue.md) | [![Login passes, checkout fails, and break ends the loop before logout.](learnings/images/python-break.webp)](learnings/2026-12-12-python-break.md) |
+
+#### Decorators, lambdas and collections
+
+For exercises **79–107**, select a heading to browse the topic or an illustration to open the script.
+
+| [79–84 · Decorators](chapter_07_PythonProgramming/ex_11_Decorator_Python/) | [85–88 · Lambda expressions](chapter_07_PythonProgramming/ex_12_Lambda_Exp/) |
+|:---:|:---:|
+| [![A decorator prints a message before the UI test and another after it.](learnings/images/python-ui-decorator.webp)](chapter_07_PythonProgramming/ex_11_Decorator_Python/81_Decor.py) | [![Tripling the number 3 gives 9. Tripling the string "3" gives "333".](learnings/images/python-lambda.webp)](chapter_07_PythonProgramming/ex_12_Lambda_Exp/88_Lmbda.py) |
+| How does the wrapper replace the [separate calls in 82](chapter_07_PythonProgramming/ex_11_Decorator_Python/82_N_Decor.py)? | Why does [exercise 85](chapter_07_PythonProgramming/ex_12_Lambda_Exp/85_Lambda_Exp.py) print `9` while 88 prints `333`? |
+
+| [89–92 · Lists](chapter_07_PythonProgramming/ex_13_LIST/) | [93–96 · Tuples](chapter_07_PythonProgramming/ex_14_Tulple/) |
+|:---:|:---:|
+| [![Calling pop() returns 25 and leaves 1, 4, 9 and 16 in the list.](learnings/images/python-list-pop.webp)](chapter_07_PythonProgramming/ex_13_LIST/91_LIST_Advance.py) | [![A list and a tuple both hold 1, 2 and 3. Only the list allows item assignment.](learnings/images/python-tuple.webp)](chapter_07_PythonProgramming/ex_14_Tulple/96_list_tUPLE.PY) |
+| After `pop()` returns `25`, what will `pop(1)` return? | Why does [replacing the first item](chapter_07_PythonProgramming/ex_14_Tulple/93_Tuple.py) raise `TypeError` for a tuple? |
+
+| [97–102 · Sets](chapter_07_PythonProgramming/ex_15_SET/) | [103–107 · Dictionaries](chapter_07_PythonProgramming/ex_16_DICT/) |
+|:---:|:---:|
+| [![The intersection of {1, 2, 3} and {3, 4, 5} is {3}.](learnings/images/python-set-intersection.webp)](chapter_07_PythonProgramming/ex_15_SET/99_SET_Fn.py) | [![In automation, the letters a, t and o each occur twice.](learnings/images/python-character-counts.webp)](chapter_07_PythonProgramming/ex_16_DICT/107_IQ.py) |
+| How do the results of `a - b` and `b - a` differ? | What does `get()` return each time the loop sees `a`? |
 
 The [Python list cheat sheet](learnings/2026-12-13-python-list-cheat-sheet.md) shows what each of the 11 list methods returns and how it affects the original list. Try the failed-test example to build a retry list while keeping a record of repeated failures.
 

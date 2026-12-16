@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gogo"
+  short_description: "Illustrate new lessons and publish them to main"
+  default_prompt: "Use $gogo to update the README with Codex illustrations for the new course files, check the changes, commit them, and push to origin/main."
