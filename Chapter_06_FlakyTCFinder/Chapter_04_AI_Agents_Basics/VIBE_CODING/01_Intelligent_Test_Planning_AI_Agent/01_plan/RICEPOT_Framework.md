@@ -1,7 +1,5 @@
 # Blank RICE-POT Template
 
-Copy this, fill each section, and hand it to your AI tool.
-
 ```
 ### R — Role
 [Who should the AI act as? e.g., "expert QA tester with 15 years' experience"]
