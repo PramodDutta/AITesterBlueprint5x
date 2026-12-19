@@ -34,6 +34,7 @@ Hands-on course material from **The Testing Academy** for testers moving into AI
   - [06 · n8n Flaky Test Case Finder](#06--n8n-flaky-test-case-finder)
   - [07 · Python programming](#07--python-programming)
     - [Exercises 79–107 · Decorators, lambdas and collections](#decorators-lambdas-and-collections)
+    - [Exercises 108–121 · Object-oriented programming](#object-oriented-programming)
 - [Learnings](#-learnings)
 
 ---
@@ -57,11 +58,11 @@ flowchart LR
     C53 --> C54["Ch 05.4 · Auto Triage<br/>runs on every new Jira issue"]
     C54 --> C55["Ch 05.5 · RCA Agent<br/>commits + errors -> root cause"]
     C55 --> C6["Ch 06 · Flaky Test Finder<br/>two build runs -> flaky list"]
-    C6 --> C7["Ch 07 · Python programming<br/>loops, functions, decorators, lambdas and collections"]
+    C6 --> C7["Ch 07 · Python programming<br/>loops, functions, decorators and lambdas<br/>collections, classes and objects"]
 
     classDef done fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
     classDef wip fill:#fff3e0,stroke:#ef6c00,color:#e65100
-    class C0,C1,C2,C21,C3,C31,C32,C35,C4,C5,C51,C52,C53,C54 done
+    class C0,C1,C2,C21,C3,C31,C32,C35,C4,C5,C51,C52,C53,C54,C7 done
     class C55,C6 wip
 ```
 
@@ -94,7 +95,7 @@ flowchart LR
 | 05.4 | [n8n Auto Triage on New Jira Issues](Chapter_05_AIAgents_n8n/04_BugTriage_Schedule/) | The same pipeline started by a Jira webhook, so every newly created issue gets an AI triage comment with no one asking | n8n workflow export (JSON) | ✅ |
 | 05.5 | [n8n RCA Agent](Chapter_05_AIAgents_n8n/06_RCA_AIAgent/) | A Jira issue labelled `perform_rca` starts an agent with GitHub-commits and Sentry-event tools, which writes the root cause back to the ticket | n8n workflow export (JSON), skeleton | 🚧 |
 | 06 | [n8n Flaky Test Case Finder](Chapter_06_FlakyTCFinder/) | Upload two build-run reports in an n8n form; the AI lists the tests that passed in one run and failed in the other, and sends the list to Slack | n8n workflow export (JSON) | 🚧 |
-| 07 | [Python programming](#07--python-programming) | Trace loops and variable scope, wrap a UI test with a decorator, try lambdas, and work with lists, tuples, sets and dictionaries | Python exercises, [illustrated examples](#decorators-lambdas-and-collections) and a [list cheat sheet](learnings/2026-12-13-python-list-cheat-sheet.md) | ✅ |
+| 07 | [Python programming](#07--python-programming) | Trace loops and scope, wrap a UI test with a decorator, work with collections and build classes that give each object its own data | Python exercises, [decorators, lambdas and collections](#decorators-lambdas-and-collections), [object-oriented programming](#object-oriented-programming) and a [list cheat sheet](learnings/2026-12-13-python-list-cheat-sheet.md) | ✅ |
 
 ✅ ready to import and run · 🚧 work in progress: some nodes still need settings (each section lists which)
 
@@ -213,7 +214,11 @@ AITesterBlueprint5x/
 │   ├── ex_13_LIST/                          # 89–92  · list methods and copies
 │   ├── ex_14_Tulple/                        # 93–96  · tuples and list conversion
 │   ├── ex_15_SET/                           # 97–102 · set operations and frozenset
-│   └── ex_16_DICT/                          # 103–107 · nested dictionaries and character counts
+│   ├── ex_16_DICT/                          # 103–107 · nested dictionaries and character counts
+│   ├── ex_17_OOPs_Basic_Class_Object/       # 108–109 · classes, objects and methods
+│   ├── ex_18_OOPs_Constructor/              # 110–115 · constructors with and without arguments
+│   ├── ex_19_Instance_Variables/            # 116 · class attributes and variable scope
+│   └── ex_20_Ecapsulation/                  # 117–121 · encapsulation and name mangling
 ├── images/ai-tester-blueprint-5x-hero.png   # README hero banner
 ├── learnings/                               # worked examples and illustrated Python guides
 ├── output/                                  # generated test plans (HTML + PDF)
@@ -275,6 +280,9 @@ npm install && npm start      # http://localhost:3000
 
 # From the repo root, run Chapter 7's letter counter on "automation"
 python3 chapter_07_PythonProgramming/ex_16_DICT/107_IQ.py
+
+# Create two Baby objects and print their names, gugu and sema
+python3 chapter_07_PythonProgramming/ex_18_OOPs_Constructor/115_Baby.py
 ```
 
 **For maintainers** · Send `/gogo` in this project's chat or use `$gogo` in Codex CLI. The [publishing workflow](.agents/skills/gogo/SKILL.md) illustrates new lessons, updates the README, checks the changes, then commits and pushes them to `origin/main`. Use `/gogo preview only` to review the changes locally before publishing.
@@ -1439,6 +1447,22 @@ For exercises **79–107**, select a heading to browse the topic or an illustrat
 
 The [Python list cheat sheet](learnings/2026-12-13-python-list-cheat-sheet.md) shows what each of the 11 list methods returns and how it affects the original list. Try the failed-test example to build a retry list while keeping a record of repeated failures.
 
+#### Object-oriented programming
+
+Start exercises **108–121** by [creating a `Person` object](chapter_07_PythonProgramming/ex_17_OOPs_Basic_Class_Object/108_OOps.py). Then see how `__init__()` gives each object its own data and how methods read or change it.
+
+| [108–109 · Classes and objects](chapter_07_PythonProgramming/ex_17_OOPs_Basic_Class_Object/) | [110–115 · Constructors](chapter_07_PythonProgramming/ex_18_OOPs_Constructor/) |
+|:---:|:---:|
+| [![Calling Dog() creates the dog object that chow refers to.](learnings/images/python-class-object.webp)](chapter_07_PythonProgramming/ex_17_OOPs_Basic_Class_Object/109_DOG.py) | [![Two Baby objects store different names. b.name is gugu and b2.name is sema.](learnings/images/python-constructor.webp)](chapter_07_PythonProgramming/ex_18_OOPs_Constructor/115_Baby.py) |
+| Add `chow.bark()` to exercise 109. Why does it print `Barking` and then `None`? | Compare [the two dogs in 111](chapter_07_PythonProgramming/ex_18_OOPs_Constructor/111_PC.py) with the two babies in 115. Which line gives each object its own name? |
+
+| [116 · Class and instance variables](chapter_07_PythonProgramming/ex_19_Instance_Variables/) | [117–121 · Encapsulation](chapter_07_PythonProgramming/ex_20_Ecapsulation/) |
+|:---:|:---:|
+| [![When the instance has no b of its own, self.b reads the class variable Person.b, which is 11.](learnings/images/python-class-variable.webp)](chapter_07_PythonProgramming/ex_19_Instance_Variables/116_IV.py) | [![The bank account starts at 100. A deposit of 100 brings the balance to 200.](learnings/images/python-encapsulation.webp)](chapter_07_PythonProgramming/ex_20_Ecapsulation/120_Bank.py) |
+| Why can both methods read `self.b` while only `print_info()` can read its local `l`? Try the [variable scope guide](learnings/2026-12-19-python-global-vs-instance-vs-local-variables.md). | Change `True` to `False` in the last line of exercise 120. Which value still prints, the balance or the account number? |
+
+**Login practice** · Try `tester@example.com` and `demo-only` in both scripts. [Exercise 118](chapter_07_PythonProgramming/ex_20_Ecapsulation/118_ECAP_BAD.py) prints the password you enter. [Exercise 119](chapter_07_PythonProgramming/ex_20_Ecapsulation/119_Ecap_Good.py) checks it inside the class and prints only the result. Python's name mangling changes the attribute name `__password`. The value is still plain text.
+
 ---
 
 ## 🧠 Learnings
@@ -1454,3 +1478,4 @@ The [Python list cheat sheet](learnings/2026-12-13-python-list-cheat-sheet.md) s
 | 2026-12-12 | [Python `pass` vs `continue`](learnings/2026-12-12-python-pass-vs-continue.md) |
 | 2026-12-12 | [Using `break` in Python](learnings/2026-12-12-python-break.md) |
 | 2026-12-13 | [Python list cheat sheet](learnings/2026-12-13-python-list-cheat-sheet.md) |
+| 2026-12-19 | [Global vs instance vs local variables in Python](learnings/2026-12-19-python-global-vs-instance-vs-local-variables.md) |
