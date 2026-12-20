@@ -36,6 +36,7 @@ Hands-on course material from **The Testing Academy** for testers moving into AI
     - [Exercises 79–107 · Decorators, lambdas and collections](#decorators-lambdas-and-collections)
     - [Exercises 108–121 · Object-oriented programming](#object-oriented-programming)
     - [Exercises 122–136 · Inheritance, polymorphism and abstraction](#inheritance-polymorphism-and-abstraction)
+    - [Exercises 137–154 · Class variables, static methods and exceptions](#class-variables-static-methods-and-exceptions)
 - [Learnings](#-learnings)
 
 ---
@@ -59,7 +60,7 @@ flowchart LR
     C53 --> C54["Ch 05.4 · Auto Triage<br/>runs on every new Jira issue"]
     C54 --> C55["Ch 05.5 · RCA Agent<br/>commits + errors -> root cause"]
     C55 --> C6["Ch 06 · Flaky Test Finder<br/>two build runs -> flaky list"]
-    C6 --> C7["Ch 07 · Python programming<br/>loops, functions, decorators and lambdas<br/>collections, classes and objects<br/>inheritance, polymorphism and abstraction"]
+    C6 --> C7["Ch 07 · Python programming<br/>loops, functions, decorators and lambdas<br/>collections, classes and objects<br/>inheritance, polymorphism and abstraction<br/>class variables, static methods and exceptions"]
 
     classDef done fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
     classDef wip fill:#fff3e0,stroke:#ef6c00,color:#e65100
@@ -96,7 +97,7 @@ flowchart LR
 | 05.4 | [n8n Auto Triage on New Jira Issues](Chapter_05_AIAgents_n8n/04_BugTriage_Schedule/) | The same pipeline started by a Jira webhook, so every newly created issue gets an AI triage comment with no one asking | n8n workflow export (JSON) | ✅ |
 | 05.5 | [n8n RCA Agent](Chapter_05_AIAgents_n8n/06_RCA_AIAgent/) | A Jira issue labelled `perform_rca` starts an agent with GitHub-commits and Sentry-event tools, which writes the root cause back to the ticket | n8n workflow export (JSON), skeleton | 🚧 |
 | 06 | [n8n Flaky Test Case Finder](Chapter_06_FlakyTCFinder/) | Upload two build-run reports in an n8n form; the AI lists the tests that passed in one run and failed in the other, and sends the list to Slack | n8n workflow export (JSON) | 🚧 |
-| 07 | [Python programming](#07--python-programming) | Trace loops and scope, wrap a UI test with a decorator, work with collections and see how Python chooses which method to run | [Decorators, lambdas and collections](#decorators-lambdas-and-collections), [object-oriented programming](#object-oriented-programming), [inheritance, polymorphism and abstraction](#inheritance-polymorphism-and-abstraction) and a [list cheat sheet](learnings/2026-12-13-python-list-cheat-sheet.md) | ✅ |
+| 07 | [Python programming](#07--python-programming) | Trace loops and scope, wrap a UI test with a decorator, share data between objects and handle invalid input | [Decorators, lambdas and collections](#decorators-lambdas-and-collections), [object-oriented programming](#object-oriented-programming), [inheritance, polymorphism and abstraction](#inheritance-polymorphism-and-abstraction), [class variables, static methods and exceptions](#class-variables-static-methods-and-exceptions) and a [list cheat sheet](learnings/2026-12-13-python-list-cheat-sheet.md) | ✅ |
 
 ✅ ready to import and run · 🚧 work in progress: some nodes still need settings (each section lists which)
 
@@ -222,7 +223,9 @@ AITesterBlueprint5x/
 │   ├── ex_20_Ecapsulation/                  # 117–121 · encapsulation and name mangling
 │   ├── ex_21_Inheritance/                   # 122–127 · shared methods and method resolution order
 │   ├── ex_22_Polymorphism/                  # 128–132 · method redefinition and overriding
-│   └── ex_23_OOps_Abstraction/              # 132–136 · abstract methods and concrete implementations
+│   ├── ex_23_OOps_Abstraction/              # 132–136 · abstract methods and concrete implementations
+│   ├── ex_24_Static/                        # 137–139 · shared data, class methods and static methods
+│   └── ex_25_Exception/                     # 140–154 · tracebacks, try/except, else, finally and raise
 ├── images/ai-tester-blueprint-5x-hero.png   # README hero banner
 ├── learnings/                               # worked examples and illustrated Python guides
 ├── output/                                  # generated test plans (HTML + PDF)
@@ -290,6 +293,9 @@ python3 chapter_07_PythonProgramming/ex_18_OOPs_Constructor/115_Baby.py
 
 # Predict which say_name() definition handles each greeting
 python3 chapter_07_PythonProgramming/ex_22_Polymorphism/129_MOverload_Not.py
+
+# Enter 10 and 2 at the prompts, then run again with 10 and 0
+python3 chapter_07_PythonProgramming/ex_25_Exception/151_Else.py
 ```
 
 **For maintainers** · Send `/gogo` in this project's chat or use `$gogo` in Codex CLI. The [publishing workflow](.agents/skills/gogo/SKILL.md) illustrates new lessons, updates the README, checks the changes, then commits and pushes them to `origin/main`. Use `/gogo preview only` to review the changes locally before publishing.
@@ -1488,6 +1494,28 @@ In [exercise 122](chapter_07_PythonProgramming/ex_21_Inheritance/122_Single_Inhe
 
 In [exercise 131](chapter_07_PythonProgramming/ex_22_Polymorphism/131_Method_Overriding.py), `BaseTest` and `LoginTest` each define `run()` in their own class. Change `t = BaseTest()` to `t = LoginTest()` and run the same `t.run()` call to see the override.
 
+#### Class variables, static methods and exceptions
+
+Amit and Lucky share `AITB.courseName`, but each student has a different `self.name`. The [class, static, instance and global variables guide](learnings/2026-12-20-python-class-static-instance-global-variables.md) shows what happens when you change the course for everyone and then give Amit his own course.
+
+| [137 · Class and instance variables](chapter_07_PythonProgramming/ex_24_Static/137_Statis.py) | [138–139 · Class and static methods](chapter_07_PythonProgramming/ex_24_Static/) |
+|:---:|:---:|
+| [![Amit and Lucky have different names and share the course AITB5x.](learnings/images/python-shared-course.webp)](chapter_07_PythonProgramming/ex_24_Static/137_Statis.py) | [![In MathOperation, the class method div divides 10 by 10 to get 1.0 and the static method sum adds 10 and 10 to get 20.](learnings/images/python-class-static-methods.webp)](chapter_07_PythonProgramming/ex_24_Static/139_Non_Static.py) |
+| Set `s1.courseName = "Python Basics"` before calling `s1.display()`. Why does it still print `AITB5x`? Compare `AITB.courseName` with `self.courseName`. | Both calls in exercise 139 pass two numbers. Why does `div` declare three parameters while `sum` declares two? |
+
+`@classmethod` passes the class as the first argument. In exercise 139 that parameter is named `self`, but it receives `MathOperation` and is usually called `cls`. A static method receives only the arguments you supply. In [exercise 138](chapter_07_PythonProgramming/ex_24_Static/138_Static.py), both tests call `ExcelReader.readExcel()` without creating an `ExcelReader` object.
+
+| [140–151 · Handling exceptions](chapter_07_PythonProgramming/ex_25_Exception/) | [152–154 · Raising and catching exceptions](chapter_07_PythonProgramming/ex_25_Exception/) |
+|:---:|:---:|
+| [![In exercise 151, dividing 10 by 2 prints 5.0 and dividing 10 by 0 prints Div Error. Both paths run finally.](learnings/images/python-else-finally.webp)](chapter_07_PythonProgramming/ex_25_Exception/151_Else.py) | [![The login example returns Welcome Admin for admin and raises an exception with Unauthorized Access!! for pramod.](learnings/images/python-raise-login.webp)](chapter_07_PythonProgramming/ex_25_Exception/152_Raise.py) |
+| Run exercise 151 with `10` and `2`, then with `10` and `0`. Which run reaches `else`? Both end with `I will always execute!` from `finally`. | In exercise 152, uncomment the call with `"pramod"`. Why does the script stop before it prints `Welcome Admin`? |
+
+**Practice reading errors** · Run the examples individually. [140](chapter_07_PythonProgramming/ex_25_Exception/140_Exception.py), [142](chapter_07_PythonProgramming/ex_25_Exception/142_IQ.py), [144](chapter_07_PythonProgramming/ex_25_Exception/144_IQ.py), [145](chapter_07_PythonProgramming/ex_25_Exception/145_iq.PY), [146](chapter_07_PythonProgramming/ex_25_Exception/146_IQ.py) and [153](chapter_07_PythonProgramming/ex_25_Exception/153.py) deliberately stop with an error. Compare the traceback in 140 with the message printed by [141](chapter_07_PythonProgramming/ex_25_Exception/141_Exception.py), which catches `ZeroDivisionError`.
+
+Try entering `abc` at the first prompt in [148](chapter_07_PythonProgramming/ex_25_Exception/148_Try_Except.py) and [149](chapter_07_PythonProgramming/ex_25_Exception/149_IQ.py). In 148, `int()` fails before the `try` block starts. In 149, the conversion happens inside `try`, so the `ValueError` handler prints `Value Error`.
+
+In [exercise 154](chapter_07_PythonProgramming/ex_25_Exception/154.py), Python looks for `test.json` in the directory where you run the script. If the file is missing, the script catches `FileNotFoundError` and prints the error message.
+
 ---
 
 ## 🧠 Learnings
@@ -1504,3 +1532,4 @@ In [exercise 131](chapter_07_PythonProgramming/ex_22_Polymorphism/131_Method_Ove
 | 2026-12-12 | [Using `break` in Python](learnings/2026-12-12-python-break.md) |
 | 2026-12-13 | [Python list cheat sheet](learnings/2026-12-13-python-list-cheat-sheet.md) |
 | 2026-12-19 | [Global vs instance vs local variables in Python](learnings/2026-12-19-python-global-vs-instance-vs-local-variables.md) |
+| 2026-12-20 | [Class, static, instance and global variables in Python](learnings/2026-12-20-python-class-static-instance-global-variables.md) |
